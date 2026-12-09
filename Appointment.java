@@ -18,16 +18,20 @@ public class Appointment implements Serializable
         this.doctor = doctor;
         this.time = time;
         status = true;
+        doctor.addUnavailability(time);
     }
 
     public void cancel()
     {
+        doctor.removeUnavailability(time);
         status = false;
     }
 
-    public void reschedule(LocalDateTime time)
+    public void reschedule(LocalDateTime newTime)
     {
-        this.time = time;
+        doctor.removeUnavailability(this.time);
+        doctor.addUnavailability(newTime);
+        this.time = newTime;
     }
 
     public int getAppointmentID() 
