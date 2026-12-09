@@ -6,63 +6,15 @@ import java.util.*;
  * HospitalSystem
  */
 
-<<<<<<< HEAD
-public class HospitalSystem implements Serializable
-{
-    private static final String DATA_FILE = "hospital_system.dat";
-
-=======
 /**
  * Stores patients, doctors, and appointments and manages hospital operations.
  */
 public class HospitalSystem implements Serializable{
     private static final long serialVersionUID = 1L;
->>>>>>> 87d1a1b (added interactivity and CLI based)
     private ArrayList<Patient> patients;
     private ArrayList<Doctor> doctors;
     private ArrayList<Appointment> appointments;
 
-<<<<<<< HEAD
-    public HospitalSystem()
-    {
-        patients = new ArrayList<Patient>();
-        doctors = new ArrayList<Doctor>();
-        appointments = new ArrayList<Appointment>();
-        loadData();
-    }
-
-    public void saveData()
-    {
-        try (ObjectOutputStream output = new ObjectOutputStream(new FileOutputStream(DATA_FILE)))
-        {
-            output.writeObject(this);
-        }
-        catch (IOException exception)
-        {
-            System.err.println("Unable to save hospital data: " + exception.getMessage());
-        }
-    }
-
-    public void loadData()
-    {
-        File file = new File(DATA_FILE);
-        if (!file.exists())
-        {
-            return;
-        }
-
-        try (ObjectInputStream input = new ObjectInputStream(new FileInputStream(file)))
-        {
-            HospitalSystem savedSystem = (HospitalSystem) input.readObject();
-            patients = savedSystem.patients;
-            doctors = savedSystem.doctors;
-            appointments = savedSystem.appointments;
-        }
-        catch (IOException | ClassNotFoundException exception)
-        {
-            System.err.println("Unable to load hospital data: " + exception.getMessage());
-        }
-=======
     /**
      * Creates an empty hospital system.
      */
@@ -70,7 +22,6 @@ public class HospitalSystem implements Serializable{
         patients = new ArrayList<Patient>();
         doctors = new ArrayList<Doctor>();
         appointments = new ArrayList<Appointment>();
->>>>>>> 87d1a1b (added interactivity and CLI based)
     }
 
     /**

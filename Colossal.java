@@ -2,6 +2,7 @@
 import java.util.*;
 import java.io.*;
 import java.time.format.*;
+import java.time.LocalDateTime;
 /**
  * Command-line entry point for the hospital appointment system.
  */
